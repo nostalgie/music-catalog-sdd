@@ -1,8 +1,8 @@
 <template>
   <q-page class="q-pa-md max-w-5xl mx-auto w-full">
     <div class="flex flex-wrap items-center justify-between gap-3 q-mb-md">
-      <h1 class="text-h5 q-ma-none">Albums</h1>
-      <q-btn color="primary" icon="add" label="Add album" unelevated @click="openCreate" />
+      <h1 class="text-h5 q-ma-none">{{ t('albums.title') }}</h1>
+      <q-btn color="primary" icon="add" :label="t('albums.add')" unelevated @click="openCreate" />
     </div>
 
     <div class="grid gap-3 md:grid-cols-3 q-mb-md">
@@ -12,7 +12,7 @@
         outlined
         clearable
         debounce="300"
-        placeholder="Search albums"
+        :placeholder="t('albums.search')"
         @update:model-value="load"
       >
         <template #prepend>
@@ -27,7 +27,7 @@
         clearable
         emit-value
         map-options
-        label="Artist"
+        :label="t('common.artist')"
         @update:model-value="load"
       />
       <q-input
@@ -36,7 +36,7 @@
         dense
         outlined
         clearable
-        label="Year"
+        :label="t('common.year')"
         @update:model-value="load"
       />
     </div>
@@ -48,16 +48,16 @@
     </q-banner>
 
     <div v-if="!albums.loading && albums.items.length === 0" class="text-grey-7 q-pa-lg text-center">
-      {{ hasFilters ? 'No albums match your filters.' : 'No albums yet.' }}
+      {{ hasFilters ? t('albums.emptyFiltered') : t('albums.empty') }}
     </div>
 
     <q-markup-table v-else flat bordered class="bg-white">
       <thead>
         <tr>
-          <th class="text-left">Title</th>
-          <th class="text-left">Artist</th>
-          <th class="text-left">Year</th>
-          <th class="text-right">Tracks</th>
+          <th class="text-left">{{ t('common.title') }}</th>
+          <th class="text-left">{{ t('common.artist') }}</th>
+          <th class="text-left">{{ t('common.year') }}</th>
+          <th class="text-right">{{ t('common.tracks') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -78,25 +78,25 @@
     <q-dialog v-model="dialogOpen" persistent>
       <q-card style="min-width: 340px">
         <q-card-section>
-          <div class="text-h6">Add album</div>
+          <div class="text-h6">{{ t('albums.add') }}</div>
         </q-card-section>
         <q-card-section class="q-gutter-md">
-          <q-input v-model="form.title" label="Title" outlined dense />
+          <q-input v-model="form.title" :label="t('common.title')" outlined dense />
           <q-select
             v-model="form.artist"
             :options="artistOptions"
-            label="Artist"
+            :label="t('common.artist')"
             outlined
             dense
             emit-value
             map-options
           />
-          <q-input v-model.number="form.year" type="number" label="Year" outlined dense />
+          <q-input v-model.number="form.year" type="number" :label="t('common.year')" outlined dense />
           <div v-if="formError" class="text-negative text-caption">{{ formError }}</div>
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn flat label="Cancel" v-close-popup />
-          <q-btn color="primary" unelevated label="Create" :loading="saving" @click="save" />
+          <q-btn flat :label="t('common.cancel')" v-close-popup />
+          <q-btn color="primary" unelevated :label="t('common.create')" :loading="saving" @click="save" />
         </q-card-actions>
       </q-card>
     </q-dialog>
@@ -105,12 +105,14 @@
 
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
 import { useRouter } from 'vue-router'
 import { useAlbumsStore } from '@/stores/albums'
 import { useArtistsStore } from '@/stores/artists'
 import { formatApiError } from '@/api/client'
 
+const { t } = useI18n()
 const $q = useQuasar()
 const router = useRouter()
 const albums = useAlbumsStore()
@@ -152,7 +154,7 @@ function openCreate() {
 
 async function save() {
   if (!form.title.trim() || !form.artist || !form.year) {
-    formError.value = 'Title, artist, and year are required'
+    formError.value = t('albums.fieldsRequired')
     return
   }
   saving.value = true
@@ -163,11 +165,11 @@ async function save() {
       artist: form.artist,
       year: form.year,
     })
-    $q.notify({ type: 'positive', message: 'Album created' })
+    $q.notify({ type: 'positive', message: t('albums.created') })
     dialogOpen.value = false
     router.push(`/albums/${album.id}`)
   } catch (err) {
-    formError.value = formatApiError(err)
+    formError.value = formatApiError(err, t)
   } finally {
     saving.value = false
   }

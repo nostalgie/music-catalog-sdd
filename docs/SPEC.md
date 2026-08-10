@@ -28,6 +28,7 @@ This product is built with **Specification-Driven Development (SDD)**: the docum
 5. **Reuse songs** — the same song may appear on different albums with different track numbers.
 6. **Browse album detail** — view album metadata and its tracks ordered by track number.
 7. **API documentation** — OpenAPI schema and interactive Swagger UI.
+8. **UI languages** — the web UI supports English and Russian; users can switch language in the header; choice persists across reloads (see [UI.md](UI.md)).
 
 ## Acceptance criteria
 
@@ -36,6 +37,7 @@ This product is built with **Specification-Driven Development (SDD)**: the docum
 - [ ] Album tracks enforce unique track numbers per album and unique song-per-album.
 - [ ] Search (`q`) and album filters (`artist`, `year`) behave as specified in [API.md](API.md).
 - [ ] UI matches screens described in [UI.md](UI.md).
+- [ ] UI is available in English and Russian with a header language switcher; locale persists in `localStorage` and defaults from the browser (fallback `en`).
 - [ ] OpenAPI available at `/api/schema/` and Swagger UI at `/api/docs/`.
 - [ ] CI runs backend tests and frontend build on push/PR.
 
@@ -52,6 +54,6 @@ This product is built with **Specification-Driven Development (SDD)**: the docum
 | Layer | Technology |
 |-------|------------|
 | Backend | Python, Django, Django REST Framework, drf-spectacular |
-| Frontend | Vue 3 (Composition API), Vite, Pinia, Quasar, Tailwind CSS |
+| Frontend | Vue 3 (Composition API), Vite, Pinia, Quasar, vue-i18n, Tailwind CSS |
 | Infra | Docker, Docker Compose, GitHub Actions |
 | Local DB | SQLite (bare metal) / PostgreSQL (Compose) |

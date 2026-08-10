@@ -1,13 +1,23 @@
 # UI Specification
 
-Language: **English**.
+**UI languages:** English (`en`) and Russian (`ru`). Specs and API docs remain English.
 
-Framework: Quasar layout + Tailwind utility spacing. Composition API + Pinia.
+Framework: Quasar layout + Tailwind utility spacing. Composition API + Pinia + **vue-i18n**.
+
+## Internationalization (i18n)
+
+- Supported locales: **`en`**, **`ru`**
+- Language switcher in the header/toolbar (EN | RU)
+- Persist chosen locale in **`localStorage`**
+- Default locale: browser language if it starts with `ru`, otherwise **`en`**; fall back to `en` for unknown locales
+- Quasar component locale (dialogs, dates, etc.) follows the selected language (`en-US` / `ru`)
+- All user-facing UI strings (nav, titles, buttons, empty states, dialogs, confirms, labels, placeholders, toasts, static validation text) **must** use i18n keys — no hardcoded copy in components
 
 ## Global layout
 
-- Top navigation: **Artists** | **Albums** | **Songs**
-- App title: **Music Catalog**
+- Top navigation: **Artists** | **Albums** | **Songs** (labels via i18n)
+- App title: **Music Catalog** (i18n)
+- Language switcher next to nav (or near the title on small screens)
 - Responsive: works on desktop and mobile (drawer or horizontal tabs on small screens)
 - Loading: Quasar spinners on list fetches and mutations
 - Errors: notify/toast on API failures; inline field errors on forms

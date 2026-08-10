@@ -1,6 +1,6 @@
 <template>
   <q-page class="q-pa-md max-w-5xl mx-auto w-full">
-    <q-btn flat icon="arrow_back" label="Back to albums" class="q-mb-md" to="/albums" />
+    <q-btn flat icon="arrow_back" :label="t('albums.back')" class="q-mb-md" to="/albums" />
 
     <q-inner-loading :showing="albums.loading && !album" />
 
@@ -13,26 +13,32 @@
           </div>
         </div>
         <div class="flex gap-2">
-          <q-btn outline color="primary" icon="edit" label="Edit" @click="openEdit" />
-          <q-btn outline color="negative" icon="delete" label="Delete" @click="confirmDelete" />
+          <q-btn outline color="primary" icon="edit" :label="t('common.edit')" @click="openEdit" />
+          <q-btn outline color="negative" icon="delete" :label="t('common.delete')" @click="confirmDelete" />
         </div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 q-mb-sm">
-        <h2 class="text-h6 q-ma-none">Tracks</h2>
-        <q-btn color="primary" unelevated icon="playlist_add" label="Add track" @click="openAddTrack" />
+        <h2 class="text-h6 q-ma-none">{{ t('albumDetail.tracks') }}</h2>
+        <q-btn
+          color="primary"
+          unelevated
+          icon="playlist_add"
+          :label="t('albumDetail.addTrack')"
+          @click="openAddTrack"
+        />
       </div>
 
       <div v-if="!album.tracks?.length" class="text-grey-7 q-pa-lg text-center bg-white rounded">
-        This album has no tracks yet.
+        {{ t('albumDetail.emptyTracks') }}
       </div>
 
       <q-markup-table v-else flat bordered class="bg-white">
         <thead>
           <tr>
             <th class="text-left" style="width: 4rem">#</th>
-            <th class="text-left">Song</th>
-            <th class="text-right">Actions</th>
+            <th class="text-left">{{ t('common.song') }}</th>
+            <th class="text-right">{{ t('common.actions') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -50,24 +56,24 @@
 
     <q-dialog v-model="editOpen" persistent>
       <q-card style="min-width: 340px">
-        <q-card-section><div class="text-h6">Edit album</div></q-card-section>
+        <q-card-section><div class="text-h6">{{ t('albums.edit') }}</div></q-card-section>
         <q-card-section class="q-gutter-md">
-          <q-input v-model="editForm.title" label="Title" outlined dense />
+          <q-input v-model="editForm.title" :label="t('common.title')" outlined dense />
           <q-select
             v-model="editForm.artist"
             :options="artistOptions"
-            label="Artist"
+            :label="t('common.artist')"
             outlined
             dense
             emit-value
             map-options
           />
-          <q-input v-model.number="editForm.year" type="number" label="Year" outlined dense />
+          <q-input v-model.number="editForm.year" type="number" :label="t('common.year')" outlined dense />
           <div v-if="formError" class="text-negative text-caption">{{ formError }}</div>
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn flat label="Cancel" v-close-popup />
-          <q-btn color="primary" unelevated label="Save" :loading="saving" @click="saveAlbum" />
+          <q-btn flat :label="t('common.cancel')" v-close-popup />
+          <q-btn color="primary" unelevated :label="t('common.save')" :loading="saving" @click="saveAlbum" />
         </q-card-actions>
       </q-card>
     </q-dialog>
@@ -75,13 +81,15 @@
     <q-dialog v-model="trackOpen" persistent>
       <q-card style="min-width: 360px">
         <q-card-section>
-          <div class="text-h6">{{ editingTrack ? 'Edit track' : 'Add track' }}</div>
+          <div class="text-h6">
+            {{ editingTrack ? t('albumDetail.editTrack') : t('albumDetail.addTrack') }}
+          </div>
         </q-card-section>
         <q-card-section class="q-gutter-md">
           <q-select
             v-model="trackForm.song"
             :options="songOptions"
-            label="Song"
+            :label="t('common.song')"
             outlined
             dense
             emit-value
@@ -92,18 +100,43 @@
             input-debounce="200"
             @filter="filterSongs"
           />
-          <q-input v-model.number="trackForm.track_number" type="number" label="Track number" outlined dense min="1" />
+          <q-input
+            v-model.number="trackForm.track_number"
+            type="number"
+            :label="t('albumDetail.trackNumber')"
+            outlined
+            dense
+            min="1"
+          />
           <q-separator />
-          <div class="text-caption text-grey-7">Or create a new song</div>
+          <div class="text-caption text-grey-7">{{ t('albumDetail.orCreateSong') }}</div>
           <div class="row q-gutter-sm items-center">
-            <q-input v-model="newSongTitle" label="New song title" outlined dense class="col" />
-            <q-btn outline color="primary" label="Create" :loading="creatingSong" @click="createSongInline" />
+            <q-input
+              v-model="newSongTitle"
+              :label="t('albumDetail.newSongTitle')"
+              outlined
+              dense
+              class="col"
+            />
+            <q-btn
+              outline
+              color="primary"
+              :label="t('common.create')"
+              :loading="creatingSong"
+              @click="createSongInline"
+            />
           </div>
           <div v-if="formError" class="text-negative text-caption">{{ formError }}</div>
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn flat label="Cancel" v-close-popup />
-          <q-btn color="primary" unelevated :label="editingTrack ? 'Save' : 'Add'" :loading="saving" @click="saveTrack" />
+          <q-btn flat :label="t('common.cancel')" v-close-popup />
+          <q-btn
+            color="primary"
+            unelevated
+            :label="editingTrack ? t('common.save') : t('common.add')"
+            :loading="saving"
+            @click="saveTrack"
+          />
         </q-card-actions>
       </q-card>
     </q-dialog>
@@ -112,6 +145,7 @@
 
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
 import { useRouter } from 'vue-router'
 import { useAlbumsStore } from '@/stores/albums'
@@ -123,6 +157,7 @@ const props = defineProps({
   id: { type: [String, Number], required: true },
 })
 
+const { t } = useI18n()
 const $q = useQuasar()
 const router = useRouter()
 const albums = useAlbumsStore()
@@ -174,11 +209,11 @@ async function saveAlbum() {
       artist: editForm.artist,
       year: editForm.year,
     })
-    $q.notify({ type: 'positive', message: 'Album updated' })
+    $q.notify({ type: 'positive', message: t('albums.updated') })
     editOpen.value = false
     await reload()
   } catch (err) {
-    formError.value = formatApiError(err)
+    formError.value = formatApiError(err, t)
   } finally {
     saving.value = false
   }
@@ -186,17 +221,17 @@ async function saveAlbum() {
 
 function confirmDelete() {
   $q.dialog({
-    title: 'Delete album',
-    message: `Delete "${album.value.title}"?`,
+    title: t('albums.deleteTitle'),
+    message: t('albums.deleteConfirm', { title: album.value.title }),
     cancel: true,
     persistent: true,
   }).onOk(async () => {
     try {
       await albums.remove(props.id)
-      $q.notify({ type: 'positive', message: 'Album deleted' })
+      $q.notify({ type: 'positive', message: t('albums.deleted') })
       router.push('/albums')
     } catch (err) {
-      $q.notify({ type: 'negative', message: formatApiError(err) })
+      $q.notify({ type: 'negative', message: formatApiError(err, t) })
     }
   })
 }
@@ -233,9 +268,9 @@ async function createSongInline() {
     await songs.fetchAll()
     trackForm.song = song.id
     newSongTitle.value = ''
-    $q.notify({ type: 'positive', message: 'Song created' })
+    $q.notify({ type: 'positive', message: t('albumDetail.songCreated') })
   } catch (err) {
-    formError.value = formatApiError(err)
+    formError.value = formatApiError(err, t)
   } finally {
     creatingSong.value = false
   }
@@ -243,7 +278,7 @@ async function createSongInline() {
 
 async function saveTrack() {
   if (!trackForm.song || !trackForm.track_number || trackForm.track_number < 1) {
-    formError.value = 'Song and a positive track number are required'
+    formError.value = t('albumDetail.trackRequired')
     return
   }
   saving.value = true
@@ -254,18 +289,18 @@ async function saveTrack() {
         song: trackForm.song,
         track_number: trackForm.track_number,
       })
-      $q.notify({ type: 'positive', message: 'Track updated' })
+      $q.notify({ type: 'positive', message: t('albumDetail.trackUpdated') })
     } else {
       await albums.addTrack(props.id, {
         song: trackForm.song,
         track_number: trackForm.track_number,
       })
-      $q.notify({ type: 'positive', message: 'Track added' })
+      $q.notify({ type: 'positive', message: t('albumDetail.trackAdded') })
     }
     trackOpen.value = false
     await reload()
   } catch (err) {
-    formError.value = formatApiError(err)
+    formError.value = formatApiError(err, t)
   } finally {
     saving.value = false
   }
@@ -273,17 +308,17 @@ async function saveTrack() {
 
 function confirmRemoveTrack(track) {
   $q.dialog({
-    title: 'Remove track',
-    message: `Remove "${track.song_title}" from this album?`,
+    title: t('albumDetail.removeTrackTitle'),
+    message: t('albumDetail.removeTrackConfirm', { title: track.song_title }),
     cancel: true,
     persistent: true,
   }).onOk(async () => {
     try {
       await albums.removeTrack(props.id, track.id)
-      $q.notify({ type: 'positive', message: 'Track removed' })
+      $q.notify({ type: 'positive', message: t('albumDetail.trackRemoved') })
       await reload()
     } catch (err) {
-      $q.notify({ type: 'negative', message: formatApiError(err) })
+      $q.notify({ type: 'negative', message: formatApiError(err, t) })
     }
   })
 }
