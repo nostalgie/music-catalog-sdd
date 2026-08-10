@@ -59,14 +59,9 @@
         <q-card-section><div class="text-h6">{{ t('albums.edit') }}</div></q-card-section>
         <q-card-section class="q-gutter-md">
           <q-input v-model="editForm.title" :label="t('common.title')" outlined dense />
-          <q-select
+          <ArtistAutocomplete
             v-model="editForm.artist"
-            :options="artistOptions"
-            :label="t('common.artist')"
-            outlined
-            dense
-            emit-value
-            map-options
+            :initial-label="album?.artist_name || ''"
           />
           <q-input v-model.number="editForm.year" type="number" :label="t('common.year')" outlined dense />
           <div v-if="formError" class="text-negative text-caption">{{ formError }}</div>
@@ -149,8 +144,8 @@ import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
 import { useRouter } from 'vue-router'
 import { useAlbumsStore } from '@/stores/albums'
-import { useArtistsStore } from '@/stores/artists'
 import { useSongsStore } from '@/stores/songs'
+import ArtistAutocomplete from '@/components/ArtistAutocomplete.vue'
 import { formatApiError } from '@/api/client'
 
 const props = defineProps({
@@ -161,7 +156,6 @@ const { t } = useI18n()
 const $q = useQuasar()
 const router = useRouter()
 const albums = useAlbumsStore()
-const artists = useArtistsStore()
 const songs = useSongsStore()
 
 const album = computed(() => albums.current)
@@ -176,10 +170,6 @@ const songFilter = ref('')
 
 const editForm = reactive({ title: '', artist: null, year: null })
 const trackForm = reactive({ song: null, track_number: 1 })
-
-const artistOptions = computed(() =>
-  artists.items.map((a) => ({ label: a.name, value: a.id }))
-)
 
 const songOptions = computed(() => {
   const q = songFilter.value.toLowerCase()
@@ -324,6 +314,6 @@ function confirmRemoveTrack(track) {
 }
 
 onMounted(async () => {
-  await Promise.all([artists.fetchAll(), songs.fetchAll(), reload()])
+  await Promise.all([songs.fetchAll(), reload()])
 })
 </script>

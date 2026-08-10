@@ -28,14 +28,14 @@ from .serializers import (
 )
 class ArtistViewSet(viewsets.ModelViewSet):
     serializer_class = ArtistSerializer
-    queryset = Artist.objects.all()
+    queryset = Artist.objects.all().order_by("name")
 
     def get_queryset(self):
         qs = super().get_queryset()
         q = self.request.query_params.get("q")
         if q:
             qs = qs.filter(name__icontains=q)
-        return qs
+        return qs.order_by("name")
 
 
 @extend_schema_view(

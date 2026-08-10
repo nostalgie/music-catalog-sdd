@@ -41,6 +41,9 @@ export default {
     deleted: 'Исполнитель удалён',
     deleteTitle: 'Удалить исполнителя',
     deleteConfirm: 'Удалить «{name}»? Его альбомы также будут удалены.',
+    autocompletePlaceholder: 'Начните вводить имя исполнителя',
+    autocompleteLoading: 'Поиск…',
+    autocompleteEmpty: 'Исполнители не найдены',
   },
   albums: {
     title: 'Альбомы',

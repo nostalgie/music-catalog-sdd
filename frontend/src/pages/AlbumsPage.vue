@@ -19,15 +19,9 @@
           <q-icon name="search" />
         </template>
       </q-input>
-      <q-select
+      <ArtistAutocomplete
         v-model="filters.artist"
-        :options="artistOptions"
-        dense
-        outlined
         clearable
-        emit-value
-        map-options
-        :label="t('common.artist')"
         @update:model-value="load"
       />
       <q-input
@@ -82,15 +76,7 @@
         </q-card-section>
         <q-card-section class="q-gutter-md">
           <q-input v-model="form.title" :label="t('common.title')" outlined dense />
-          <q-select
-            v-model="form.artist"
-            :options="artistOptions"
-            :label="t('common.artist')"
-            outlined
-            dense
-            emit-value
-            map-options
-          />
+          <ArtistAutocomplete v-model="form.artist" />
           <q-input v-model.number="form.year" type="number" :label="t('common.year')" outlined dense />
           <div v-if="formError" class="text-negative text-caption">{{ formError }}</div>
         </q-card-section>
@@ -109,24 +95,19 @@ import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
 import { useRouter } from 'vue-router'
 import { useAlbumsStore } from '@/stores/albums'
-import { useArtistsStore } from '@/stores/artists'
+import ArtistAutocomplete from '@/components/ArtistAutocomplete.vue'
 import { formatApiError } from '@/api/client'
 
 const { t } = useI18n()
 const $q = useQuasar()
 const router = useRouter()
 const albums = useAlbumsStore()
-const artists = useArtistsStore()
 
 const filters = reactive({ q: '', artist: null, year: null })
 const dialogOpen = ref(false)
 const saving = ref(false)
 const formError = ref('')
 const form = reactive({ title: '', artist: null, year: new Date().getFullYear() })
-
-const artistOptions = computed(() =>
-  artists.items.map((a) => ({ label: a.name, value: a.id }))
-)
 
 const hasFilters = computed(
   () => !!(filters.q || filters.artist || filters.year)
@@ -175,8 +156,5 @@ async function save() {
   }
 }
 
-onMounted(async () => {
-  await artists.fetchAll()
-  await load()
-})
+onMounted(load)
 </script>

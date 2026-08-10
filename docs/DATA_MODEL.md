@@ -18,6 +18,8 @@ Album  *──* Song   (through AlbumTrack with track_number)
 
 **Delete behavior:** Deleting an artist cascades to their albums (and those albums' tracks). Songs are not deleted.
 
+**Demo data:** Fresh environments may include a curated set of seeded artists (unique by `name`). Seeding does not change the schema; it only inserts rows.
+
 ## Album
 
 | Field | Type | Constraints |

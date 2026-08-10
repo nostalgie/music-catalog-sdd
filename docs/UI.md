@@ -34,14 +34,25 @@ Framework: Quasar layout + Tailwind utility spacing. Composition API + Pinia + *
 
 **Delete:** confirm dialog; warn that albums of this artist will be removed.
 
+## Shared control: ArtistAutocomplete
+
+Used wherever the user picks an artist for albums (not on the Artists CRUD list page).
+
+- Quasar select with **typeahead** (`use-input`), **~300ms** input debounce
+- Suggestions from backend: `GET /api/artists/?q=<input>&page_size=20` (see [API.md](API.md))
+- Do **not** preload the entire artist catalog into the client for these fields
+- Clearable on the album **filter**; required on create/edit album forms
+- States: loading while fetching; empty/no-match message via i18n when the query returns no results
+- Options display artist **name**; value is artist **id**
+
 ## Screen: Albums
 
 **Route:** `/albums`
 
 - Search: album title (`q`)
-- Filters: artist select (all artists), year (number or clearable input)
+- Filters: **ArtistAutocomplete** (clearable), year (number or clearable input)
 - List: title, artist name, year, track count; row click → album detail
-- **Add album** dialog: title, artist select, year
+- **Add album** dialog: title, **ArtistAutocomplete**, year
 
 **Empty state:** “No albums match your filters.” / “No albums yet.”
 
@@ -50,6 +61,7 @@ Framework: Quasar layout + Tailwind utility spacing. Composition API + Pinia + *
 **Route:** `/albums/:id`
 
 - Header: title, artist, year; Edit / Delete album
+- Edit album dialog: title, **ArtistAutocomplete**, year
 - Tracks table ordered by track number: `#`, song title, actions (Edit number, Remove)
 - **Add track**: select existing song (or create song inline/link) + track number
 - Empty tracks: “This album has no tracks yet.”

@@ -41,6 +41,9 @@ export default {
     deleted: 'Artist deleted',
     deleteTitle: 'Delete artist',
     deleteConfirm: 'Delete "{name}"? Their albums will also be removed.',
+    autocompletePlaceholder: 'Type to search artists',
+    autocompleteLoading: 'Searching…',
+    autocompleteEmpty: 'No artists found',
   },
   albums: {
     title: 'Albums',

@@ -54,6 +54,14 @@ python manage.py runserver
 
 По умолчанию используется SQLite, если не задан `POSTGRES_HOST`. API: http://127.0.0.1:8000/api/
 
+Загрузка демо-исполнителей (идемпотентно; в Docker также запускается после migrate):
+
+```bash
+python manage.py seed_artists
+```
+
+В формах и фильтрах альбомов — **умный поиск исполнителей** через `GET /api/artists/?q=`.
+
 Тесты:
 
 ```bash

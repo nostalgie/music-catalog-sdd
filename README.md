@@ -54,6 +54,14 @@ python manage.py runserver
 
 Uses SQLite by default when `POSTGRES_HOST` is unset. API at http://127.0.0.1:8000/api/
 
+Seed demo artists (idempotent; also runs automatically in Docker after migrate):
+
+```bash
+python manage.py seed_artists
+```
+
+Album forms and filters use a **searchable artist autocomplete** backed by `GET /api/artists/?q=`.
+
 Run tests:
 
 ```bash

@@ -29,6 +29,8 @@ This product is built with **Specification-Driven Development (SDD)**: the docum
 6. **Browse album detail** — view album metadata and its tracks ordered by track number.
 7. **API documentation** — OpenAPI schema and interactive Swagger UI.
 8. **UI languages** — the web UI supports English and Russian; users can switch language in the header; choice persists across reloads (see [UI.md](UI.md)).
+9. **Demo artist seed** — the app ships a curated demo set of well-known artist names loadable via management command (and on Docker startup); seeding is idempotent (see [API.md](API.md)).
+10. **Artist autocomplete** — album create/edit and album list artist filter use a typeahead that fetches suggestions from the backend (`GET /api/artists/?q=`), not a full in-memory list of all artists (see [UI.md](UI.md)).
 
 ## Acceptance criteria
 
@@ -38,6 +40,8 @@ This product is built with **Specification-Driven Development (SDD)**: the docum
 - [ ] Search (`q`) and album filters (`artist`, `year`) behave as specified in [API.md](API.md).
 - [ ] UI matches screens described in [UI.md](UI.md).
 - [ ] UI is available in English and Russian with a header language switcher; locale persists in `localStorage` and defaults from the browser (fallback `en`).
+- [ ] Demo artists can be seeded idempotently (`manage.py seed_artists`); Docker entrypoint runs the seed after migrate.
+- [ ] Album artist fields use backend-driven autocomplete (typeahead + `q`), not a static dump of all artists in the client.
 - [ ] OpenAPI available at `/api/schema/` and Swagger UI at `/api/docs/`.
 - [ ] CI runs backend tests and frontend build on push/PR.
 
@@ -48,6 +52,7 @@ This product is built with **Specification-Driven Development (SDD)**: the docum
 - Multi-artist albums or featured artists
 - Public deployment / cloud hosting
 - Advanced pagination UX beyond API defaults
+- Live third-party music catalog APIs (MusicBrainz, Spotify, etc.) at runtime
 
 ## Stack (implementation)
 

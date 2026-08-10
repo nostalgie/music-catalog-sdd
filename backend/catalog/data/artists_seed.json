@@ -1,0 +1,695 @@
+[
+  {
+    "name": "a-ha"
+  },
+  {
+    "name": "ABBA"
+  },
+  {
+    "name": "AC/DC"
+  },
+  {
+    "name": "Adele"
+  },
+  {
+    "name": "Aerosmith"
+  },
+  {
+    "name": "alt-J"
+  },
+  {
+    "name": "Amy Winehouse"
+  },
+  {
+    "name": "Arctic Lake"
+  },
+  {
+    "name": "Arctic Monkeys"
+  },
+  {
+    "name": "Aretha Franklin"
+  },
+  {
+    "name": "Ariana Grande"
+  },
+  {
+    "name": "Audrey Horne"
+  },
+  {
+    "name": "Avicii"
+  },
+  {
+    "name": "B.B. King"
+  },
+  {
+    "name": "Bastille"
+  },
+  {
+    "name": "Beck"
+  },
+  {
+    "name": "Beyoncé"
+  },
+  {
+    "name": "Billie Eilish"
+  },
+  {
+    "name": "Billie Holiday"
+  },
+  {
+    "name": "björk"
+  },
+  {
+    "name": "Björk"
+  },
+  {
+    "name": "Black Sabbath"
+  },
+  {
+    "name": "Blink-182"
+  },
+  {
+    "name": "Blur"
+  },
+  {
+    "name": "Bob Dylan"
+  },
+  {
+    "name": "Bob Marley"
+  },
+  {
+    "name": "Bon Iver"
+  },
+  {
+    "name": "Bon Jovi"
+  },
+  {
+    "name": "Bruce Springsteen"
+  },
+  {
+    "name": "Bruno Mars"
+  },
+  {
+    "name": "BTS"
+  },
+  {
+    "name": "Buddy Holly"
+  },
+  {
+    "name": "Cardi B"
+  },
+  {
+    "name": "Charles Mingus"
+  },
+  {
+    "name": "Charlie Parker"
+  },
+  {
+    "name": "Cher"
+  },
+  {
+    "name": "Childish Gambino"
+  },
+  {
+    "name": "Chris Brown"
+  },
+  {
+    "name": "Chuck Berry"
+  },
+  {
+    "name": "Clean Bandit"
+  },
+  {
+    "name": "Coldplay"
+  },
+  {
+    "name": "Creedence Clearwater Revival"
+  },
+  {
+    "name": "Curtis Mayfield"
+  },
+  {
+    "name": "Cyndi Lauper"
+  },
+  {
+    "name": "Céline Dion"
+  },
+  {
+    "name": "Daft Punk"
+  },
+  {
+    "name": "David Bowie"
+  },
+  {
+    "name": "deadmau5"
+  },
+  {
+    "name": "Deep Purple"
+  },
+  {
+    "name": "Demi Lovato"
+  },
+  {
+    "name": "Depeche Mode"
+  },
+  {
+    "name": "Destiny's Child"
+  },
+  {
+    "name": "Dire Straits"
+  },
+  {
+    "name": "Disclosure"
+  },
+  {
+    "name": "Django Reinhardt"
+  },
+  {
+    "name": "Doja Cat"
+  },
+  {
+    "name": "Dolly Parton"
+  },
+  {
+    "name": "Drake"
+  },
+  {
+    "name": "Dua Lipa"
+  },
+  {
+    "name": "Duke Ellington"
+  },
+  {
+    "name": "Eagles"
+  },
+  {
+    "name": "Earth Wind & Fire"
+  },
+  {
+    "name": "Ed Sheeran"
+  },
+  {
+    "name": "Edith Piaf"
+  },
+  {
+    "name": "Ella Fitzgerald"
+  },
+  {
+    "name": "Elton John"
+  },
+  {
+    "name": "Elvis Presley"
+  },
+  {
+    "name": "Eminem"
+  },
+  {
+    "name": "Eric Clapton"
+  },
+  {
+    "name": "Fleetwood Mac"
+  },
+  {
+    "name": "Florence + The Machine"
+  },
+  {
+    "name": "Foo Fighters"
+  },
+  {
+    "name": "Frank Sinatra"
+  },
+  {
+    "name": "Franz Ferdinand"
+  },
+  {
+    "name": "Freddie Mercury"
+  },
+  {
+    "name": "Future"
+  },
+  {
+    "name": "Genesis"
+  },
+  {
+    "name": "George Michael"
+  },
+  {
+    "name": "Gorillaz"
+  },
+  {
+    "name": "Green Day"
+  },
+  {
+    "name": "Guns N' Roses"
+  },
+  {
+    "name": "Halsey"
+  },
+  {
+    "name": "Harry Styles"
+  },
+  {
+    "name": "Iggy Pop"
+  },
+  {
+    "name": "Imagine Dragons"
+  },
+  {
+    "name": "INXS"
+  },
+  {
+    "name": "Iron Maiden"
+  },
+  {
+    "name": "J. Cole"
+  },
+  {
+    "name": "Jack White"
+  },
+  {
+    "name": "James Brown"
+  },
+  {
+    "name": "Janis Joplin"
+  },
+  {
+    "name": "Jay-Z"
+  },
+  {
+    "name": "Jessie J"
+  },
+  {
+    "name": "Jet"
+  },
+  {
+    "name": "Jimi Hendrix"
+  },
+  {
+    "name": "Joe Cocker"
+  },
+  {
+    "name": "John Coltrane"
+  },
+  {
+    "name": "John Lennon"
+  },
+  {
+    "name": "Johnny Cash"
+  },
+  {
+    "name": "Jonas Brothers"
+  },
+  {
+    "name": "Journey"
+  },
+  {
+    "name": "Judy Garland"
+  },
+  {
+    "name": "Justin Bieber"
+  },
+  {
+    "name": "Justin Timberlake"
+  },
+  {
+    "name": "Kanye West"
+  },
+  {
+    "name": "Kate Bush"
+  },
+  {
+    "name": "Katy Perry"
+  },
+  {
+    "name": "Kendrick Lamar"
+  },
+  {
+    "name": "Khalid"
+  },
+  {
+    "name": "Kiss"
+  },
+  {
+    "name": "Kraftwerk"
+  },
+  {
+    "name": "Lady Gaga"
+  },
+  {
+    "name": "Lana Del Rey"
+  },
+  {
+    "name": "Led Zeppelin"
+  },
+  {
+    "name": "Leonard Cohen"
+  },
+  {
+    "name": "Linkin Park"
+  },
+  {
+    "name": "Lorde"
+  },
+  {
+    "name": "Louis Armstrong"
+  },
+  {
+    "name": "Ludwig van Beethoven"
+  },
+  {
+    "name": "M.I.A."
+  },
+  {
+    "name": "Mac Miller"
+  },
+  {
+    "name": "Madonna"
+  },
+  {
+    "name": "Mariah Carey"
+  },
+  {
+    "name": "Maroon 5"
+  },
+  {
+    "name": "Marvin Gaye"
+  },
+  {
+    "name": "Massive Attack"
+  },
+  {
+    "name": "Metallica"
+  },
+  {
+    "name": "MGMT"
+  },
+  {
+    "name": "Michael Jackson"
+  },
+  {
+    "name": "Miles Davis"
+  },
+  {
+    "name": "Moby"
+  },
+  {
+    "name": "Mumford & Sons"
+  },
+  {
+    "name": "Muse"
+  },
+  {
+    "name": "My Chemical Romance"
+  },
+  {
+    "name": "N.W.A"
+  },
+  {
+    "name": "Nas"
+  },
+  {
+    "name": "Neil Young"
+  },
+  {
+    "name": "New Order"
+  },
+  {
+    "name": "Nick Cave"
+  },
+  {
+    "name": "Nicki Minaj"
+  },
+  {
+    "name": "Nine Inch Nails"
+  },
+  {
+    "name": "Nirvana"
+  },
+  {
+    "name": "No Doubt"
+  },
+  {
+    "name": "Norah Jones"
+  },
+  {
+    "name": "Oasis"
+  },
+  {
+    "name": "One Direction"
+  },
+  {
+    "name": "OutKast"
+  },
+  {
+    "name": "Ozzy Osbourne"
+  },
+  {
+    "name": "P!nk"
+  },
+  {
+    "name": "Paramore"
+  },
+  {
+    "name": "Paul McCartney"
+  },
+  {
+    "name": "Pearl Jam"
+  },
+  {
+    "name": "Pink Floyd"
+  },
+  {
+    "name": "Pitbull"
+  },
+  {
+    "name": "PJ Harvey"
+  },
+  {
+    "name": "Portishead"
+  },
+  {
+    "name": "Post Malone"
+  },
+  {
+    "name": "Prince"
+  },
+  {
+    "name": "Public Enemy"
+  },
+  {
+    "name": "Pulp"
+  },
+  {
+    "name": "Queen"
+  },
+  {
+    "name": "Queen Latifah"
+  },
+  {
+    "name": "R.E.M."
+  },
+  {
+    "name": "Radiohead"
+  },
+  {
+    "name": "Rage Against the Machine"
+  },
+  {
+    "name": "Rammstein"
+  },
+  {
+    "name": "Ray Charles"
+  },
+  {
+    "name": "Red Hot Chili Peppers"
+  },
+  {
+    "name": "Ricky Martin"
+  },
+  {
+    "name": "Rihanna"
+  },
+  {
+    "name": "Rolling Stones"
+  },
+  {
+    "name": "Roxy Music"
+  },
+  {
+    "name": "Run-DMC"
+  },
+  {
+    "name": "Sam Cooke"
+  },
+  {
+    "name": "Sam Smith"
+  },
+  {
+    "name": "Santana"
+  },
+  {
+    "name": "Scorpions"
+  },
+  {
+    "name": "Selena Gomez"
+  },
+  {
+    "name": "Sex Pistols"
+  },
+  {
+    "name": "Shakira"
+  },
+  {
+    "name": "Shawn Mendes"
+  },
+  {
+    "name": "Sia"
+  },
+  {
+    "name": "Simon & Garfunkel"
+  },
+  {
+    "name": "Simple Minds"
+  },
+  {
+    "name": "Snoop Dogg"
+  },
+  {
+    "name": "Soft Cell"
+  },
+  {
+    "name": "Stevie Wonder"
+  },
+  {
+    "name": "Sting"
+  },
+  {
+    "name": "System of a Down"
+  },
+  {
+    "name": "SZA"
+  },
+  {
+    "name": "Talking Heads"
+  },
+  {
+    "name": "Tame Impala"
+  },
+  {
+    "name": "Taylor Swift"
+  },
+  {
+    "name": "The 1975"
+  },
+  {
+    "name": "The Beach Boys"
+  },
+  {
+    "name": "The Beatles"
+  },
+  {
+    "name": "The Black Keys"
+  },
+  {
+    "name": "The Chemical Brothers"
+  },
+  {
+    "name": "The Clash"
+  },
+  {
+    "name": "The Cure"
+  },
+  {
+    "name": "The Doors"
+  },
+  {
+    "name": "The Killers"
+  },
+  {
+    "name": "The National"
+  },
+  {
+    "name": "The Police"
+  },
+  {
+    "name": "The Prodigy"
+  },
+  {
+    "name": "The Smiths"
+  },
+  {
+    "name": "The Strokes"
+  },
+  {
+    "name": "The Weeknd"
+  },
+  {
+    "name": "The White Stripes"
+  },
+  {
+    "name": "The Who"
+  },
+  {
+    "name": "Tina Turner"
+  },
+  {
+    "name": "Tom Waits"
+  },
+  {
+    "name": "Tool"
+  },
+  {
+    "name": "Toto"
+  },
+  {
+    "name": "Tracy Chapman"
+  },
+  {
+    "name": "Travis Scott"
+  },
+  {
+    "name": "twenty one pilots"
+  },
+  {
+    "name": "Tyga"
+  },
+  {
+    "name": "U2"
+  },
+  {
+    "name": "Usher"
+  },
+  {
+    "name": "Van Halen"
+  },
+  {
+    "name": "Van Morrison"
+  },
+  {
+    "name": "Weezer"
+  },
+  {
+    "name": "Whitney Houston"
+  },
+  {
+    "name": "Willie Nelson"
+  },
+  {
+    "name": "Wolfgang Amadeus Mozart"
+  },
+  {
+    "name": "Wu-Tang Clan"
+  },
+  {
+    "name": "XXXTENTACION"
+  },
+  {
+    "name": "Yeah Yeah Yeahs"
+  },
+  {
+    "name": "Yes"
+  },
+  {
+    "name": "Zara Larsson"
+  }
+]
