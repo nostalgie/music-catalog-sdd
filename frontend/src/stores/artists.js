@@ -23,6 +23,13 @@ export const useArtistsStore = defineStore('artists', () => {
     }
   }
 
+  async function search(q = '') {
+    const { data } = await api.get('/artists/', {
+      params: { q: q || undefined, page_size: 20 },
+    })
+    return data.results
+  }
+
   async function create(payload) {
     const { data } = await api.post('/artists/', payload)
     return data
@@ -37,5 +44,5 @@ export const useArtistsStore = defineStore('artists', () => {
     await api.delete(`/artists/${id}/`)
   }
 
-  return { items, loading, error, fetchAll, create, update, remove }
+  return { items, loading, error, fetchAll, search, create, update, remove }
 })

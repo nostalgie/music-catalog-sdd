@@ -15,12 +15,12 @@
 | [docs/API.md](docs/API.md) | Контракт REST API |
 | [docs/UI.md](docs/UI.md) | Экраны и поведение UI |
 
-Спецификации написаны на английском (язык интерфейса и API docs).
+Спецификации и API docs написаны на английском. Интерфейс UI поддерживает английский и русский (переключатель в шапке).
 
 ## Стек
 
 - **Бэкенд:** Python, Django, Django REST Framework, drf-spectacular
-- **Фронтенд:** Vue 3 (Composition API), Vite, Pinia, Quasar, Tailwind CSS
+- **Фронтенд:** Vue 3 (Composition API), Vite, Pinia, Quasar, vue-i18n (UI: английский / русский), Tailwind CSS
 - **Инфраструктура:** Docker Compose, PostgreSQL, GitHub Actions
 
 ## Быстрый старт (Docker Compose)
@@ -53,6 +53,14 @@ python manage.py runserver
 ```
 
 По умолчанию используется SQLite, если не задан `POSTGRES_HOST`. API: http://127.0.0.1:8000/api/
+
+Загрузка демо-исполнителей (идемпотентно; в Docker также запускается после migrate):
+
+```bash
+python manage.py seed_artists
+```
+
+В формах и фильтрах альбомов — **умный поиск исполнителей** через `GET /api/artists/?q=`.
 
 Тесты:
 

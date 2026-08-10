@@ -98,3 +98,21 @@ class AlbumSongTrackAPITests(APITestCase):
         self.assertEqual(songs.status_code, status.HTTP_200_OK)
         self.assertEqual(songs.data["count"], 1)
         self.assertEqual(songs.data["results"][0]["album_count"], 1)
+
+
+class SeedArtistsCommandTests(APITestCase):
+    def test_seed_is_idempotent_and_searchable(self):
+        from django.core.management import call_command
+
+        call_command("seed_artists")
+        first_count = Artist.objects.count()
+        self.assertGreaterEqual(first_count, 200)
+
+        call_command("seed_artists")
+        self.assertEqual(Artist.objects.count(), first_count)
+
+        resp = self.client.get(reverse("artist-list"), {"q": "radio", "page_size": 20})
+        self.assertEqual(resp.status_code, status.HTTP_200_OK)
+        self.assertGreaterEqual(resp.data["count"], 1)
+        names = [row["name"].lower() for row in resp.data["results"]]
+        self.assertTrue(any("radio" in n for n in names))

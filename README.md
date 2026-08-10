@@ -4,6 +4,8 @@ Specification-Driven web app for cataloging **artists**, **albums**, and **songs
 
 Built as a product-engineering exercise: specs first, code as the byproduct.
 
+The web UI supports **English** and **Russian** (header language switcher). Specs and API docs stay English.
+
 Русская версия: [README_RU.md](README_RU.md).
 
 ## Specifications (SDD)
@@ -18,7 +20,7 @@ Built as a product-engineering exercise: specs first, code as the byproduct.
 ## Stack
 
 - **Backend:** Python, Django, Django REST Framework, drf-spectacular
-- **Frontend:** Vue 3 (Composition API), Vite, Pinia, Quasar, Tailwind CSS
+- **Frontend:** Vue 3 (Composition API), Vite, Pinia, Quasar, vue-i18n (UI: English / Russian), Tailwind CSS
 - **Infra:** Docker Compose, PostgreSQL, GitHub Actions
 
 ## Quick start (Docker Compose)
@@ -51,6 +53,14 @@ python manage.py runserver
 ```
 
 Uses SQLite by default when `POSTGRES_HOST` is unset. API at http://127.0.0.1:8000/api/
+
+Seed demo artists (idempotent; also runs automatically in Docker after migrate):
+
+```bash
+python manage.py seed_artists
+```
+
+Album forms and filters use a **searchable artist autocomplete** backed by `GET /api/artists/?q=`.
 
 Run tests:
 

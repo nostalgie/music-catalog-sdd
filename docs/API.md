@@ -15,9 +15,19 @@ Interactive docs: `/api/docs/` (Swagger UI). Schema: `/api/schema/`.
 
 ## Artists
 
-### `GET /api/artists/`
+### `GET /api/artists/` (list + suggest)
 
-Query: `q` (optional), `page`, `page_size`.
+This endpoint is the **artist suggest API** for UI typeahead as well as the artists list page.
+
+Query:
+
+| Param | Description |
+|-------|-------------|
+| `q` | Optional. Case-insensitive substring match on `name` (`icontains`). Empty / omitted → first page in alphabetical order by name. |
+| `page` | Pagination page (default 1). |
+| `page_size` | Page size (default **20**, max **100**). Autocomplete should use `page_size=20`. |
+
+Designed for debounce-friendly calls (~300ms) from the UI while the user types.
 
 Response `200`:
 
@@ -54,6 +64,13 @@ Body: `{ "name": "..." }`
 ### `DELETE /api/artists/{id}/`
 
 Response `204`. Cascades albums/tracks.
+
+### Demo seed (not HTTP)
+
+- Curated demo names live in `backend/catalog/data/artists_seed.json` (well-known public artist names for demos; not a full external catalog dump).
+- Load with: `python manage.py seed_artists`
+- Behavior: **idempotent** — creates missing artists by unique `name`, skips existing.
+- Docker Compose backend entrypoint runs `seed_artists` after migrations so a fresh stack has demo artists.
 
 ---
 

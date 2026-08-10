@@ -5,9 +5,11 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
-export function formatApiError(error) {
+export function formatApiError(error, t) {
+  const unexpected = t ? t('errors.unexpected') : 'Unexpected error'
+  const failed = t ? t('errors.requestFailed') : 'Request failed'
   const data = error?.response?.data
-  if (!data) return error?.message || 'Unexpected error'
+  if (!data) return error?.message || unexpected
   if (typeof data === 'string') return data
   if (data.detail) return String(data.detail)
   const parts = []
@@ -15,7 +17,7 @@ export function formatApiError(error) {
     if (Array.isArray(value)) parts.push(`${key}: ${value.join(', ')}`)
     else parts.push(`${key}: ${value}`)
   }
-  return parts.join('; ') || 'Request failed'
+  return parts.join('; ') || failed
 }
 
 export default api
